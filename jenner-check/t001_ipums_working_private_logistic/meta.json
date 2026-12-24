@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_ipums_working_private_logistic",
+  "source_file": "FINAL SAS CODE.sas",
+  "source_blob_sha": "445a1b5cd5655963dbee0923d999469135535b29",
+  "source_commit": "8ce2603f91ef033f5f59143263a05a2799ffee29",
+  "notes": "Their IPUMS recoding data step, frequency tables and the two PROC LOGISTIC models (working, private); the raw-data read is replaced by a 100-row simulated extract with the same variable names and codes; modeledsetFinal path points at the local IPUMS libname."
+}

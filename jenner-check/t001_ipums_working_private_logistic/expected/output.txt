@@ -1,0 +1,354 @@
+                                                   The Jenner System             14:20 Thursday, December 24, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                              EMPSTAT    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                    1          28       28.00            28        28.00
+                                    2          34       34.00            62        62.00
+                                    3          38       38.00           100       100.00
+                                                   The Jenner System             14:20 Thursday, December 24, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                             SCHLTYPE    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    1          30       30.00            30        30.00
+                                    2          35       35.00            65        65.00
+                                    3          35       35.00           100       100.00
+                                                   The Jenner System             14:20 Thursday, December 24, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                              YRSUSA2    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                    0          18       18.00            18        18.00
+                                    1          18       18.00            36        36.00
+                                    2          16       16.00            52        52.00
+                                    3          15       15.00            67        67.00
+                                    4          13       13.00            80        80.00
+                                    5          20       20.00           100       100.00
+                                                   The Jenner System             14:20 Thursday, December 24, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            working        Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Not Working          72       72.00            72        72.00
+                            Working              28       28.00           100       100.00
+                                                   The Jenner System             14:20 Thursday, December 24, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                       private                 Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                       No Private Schooling          65       65.00            65        65.00
+                       Private Schooling             35       35.00           100       100.00
+                                                   The Jenner System             14:20 Thursday, December 24, 2026     6
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information                
+
+                                    Data Set                   IPUMS.MODELEDSETFINAL
+                                    Response Variable          working              
+                                    Number of Response Levels  2                    
+                                    Model                      binary logit         
+                                    Optimization Technique     Fisher's scoring     
+
+
+                                           Number of Observations Read    100
+                                           Number of Observations Used    100
+
+
+                                                   Response Profile      
+
+                                              Ordered               Total
+                                                Value  working  Frequency
+
+                                                    1        1         28
+                                                    2        0         72
+
+                                           Probability modeled is working=1.
+
+
+                                                Model Convergence Status             
+
+                                   Quasi-complete separation of data points detected.
+
+
+  WARNING: The maximum likelihood estimate may not exist.                                                             
+  WARNING: The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum
+           likelihood iteration. Validity of the model fit is questionable.                                           
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          120.591     154.142
+                                            SC           123.196     250.534
+                                            -2 Log L     118.591      80.142
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     38.4483     36      0.3592
+                                    Score                30.7211     36      0.7176
+                                    Wald                 17.6223     36      0.9957
+
+
+                                        Analysis of Maximum Likelihood Estimates              
+
+                                                              Standard        Wald            
+                          Parameter             DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                          -----------------  -----  --------  --------  ----------  ----------
+                          Intercept              1   -1.4767    1.9166      0.5937      0.4410
+                          hispanic               1   -0.1382    0.9335      0.0219      0.8823
+                          adult                  1    0.6269    0.7124      0.7743      0.3789
+                          noenglish              1    2.0992    1.0990      3.6486      0.0561
+                          speakverywell          1    1.5862    1.2529      1.6030      0.2055
+                          speakwell              1   -0.1767    0.9937      0.0316      0.8589
+                          speaknotwell           1    1.1410    1.1892      0.9205      0.3373
+                          hhead                  1   -0.2266    1.5874      0.0204      0.8865
+                          spouse                 1   -1.2550    1.5623      0.6453      0.4218
+                          childlaw               1   -0.5768    1.8101      0.1015      0.7500
+                          sibling                1    3.4492    1.7286      3.9817      0.0460
+                          sibling_in_law         1    0.5928    1.5856      0.1398      0.7085
+                          other_relative         1    0.9571    1.1233      0.7260      0.3942
+                          other_nonrelative      1    0.8156    1.3236      0.3797      0.5378
+                          black                  1    1.8637    1.5744      1.4013      0.2365
+                          indian_native          1    0.5651    1.4603      0.1498      0.6987
+                          chinese                1    3.1496    1.4410      4.7776      0.0288
+                          japanese               1    1.8307    1.3931      1.7269      0.1888
+                          otherasian             1   -0.3202    1.5528      0.0425      0.8366
+                          otherrace              1    2.4928    1.5657      2.5349      0.1114
+                          tworace                1    3.8501    1.7570      4.8018      0.0284
+                          threeplusrace          1    0.6195    1.3422      0.2130      0.6444
+                          marriedspouse          1   -0.2703    1.1504      0.0552      0.8143
+                          marriednospouse        1   -2.9402    1.5761      3.4802      0.0621
+                          seperated              1   -0.1118    0.8928      0.0157      0.9004
+                          widowed                1  -14.2619     420.3      0.0012      0.9729
+                          male                   1    1.1274    0.8309      1.8410      0.1748
+                          bornabroad             1   -0.9463    0.9732      0.9456      0.3308
+                          naturalized            1   -1.1784    1.0093      1.3633      0.2430
+                          noncitizen             0         0         .           .           .
+                          onechild               1   -2.0301    1.2179      2.7785      0.0955
+                          twochild               1   -1.1534    1.2348      0.8725      0.3503
+                          threechild             1   -0.5654    1.0449      0.2928      0.5884
+                          live5yrsless           1   -1.0521    1.3238      0.6317      0.4267
+                          live6to10yrs           1    0.0536    1.2192      0.0019      0.9650
+                          live11to15yrs          1   -1.6605    1.3295      1.5599      0.2117
+                          live16to20yrs          1   -0.4850    1.3586      0.1274      0.7211
+                          live21ormoreyrs        1   -2.4268    1.5976      2.3075      0.1287
+
+
+                                                  Odds Ratio Estimates             
+
+                                                           Point      95% Wald
+                                     Effect             Estimate  Confidence Limits
+                                     -----------------  --------  -------  --------
+                                     hispanic              0.871    0.140     5.427
+                                     adult                 1.872    0.463     7.562
+                                     noenglish             8.160    0.947    70.333
+                                     speakverywell         4.885    0.419    56.929
+                                     speakwell             0.838    0.120     5.876
+                                     speaknotwell          3.130    0.304    32.192
+                                     hhead                 0.797    0.036    17.895
+                                     spouse                0.285    0.013     6.093
+                                     childlaw              0.562    0.016    19.511
+                                     sibling              31.477    1.063   931.870
+                                     sibling_in_law        1.809    0.081    40.468
+                                     other_relative        2.604    0.288    23.540
+                                     other_nonrelative     2.260    0.169    30.258
+                                     black                 6.447    0.295   141.093
+                                     indian_native         1.760    0.101    30.790
+                                     chinese              23.327    1.385   393.020
+                                     japanese              6.238    0.407    95.690
+                                     otherasian            0.726    0.035    15.229
+                                     otherrace            12.096    0.562   260.244
+                                     tworace              46.999    1.501  >999.999
+                                     threeplusrace         1.858    0.134    25.795
+                                     marriedspouse         0.763    0.080     7.276
+                                     marriednospouse       0.053    0.002     1.161
+                                     seperated             0.894    0.155     5.145
+                                     widowed              <0.001   <0.001  >999.999
+                                     male                  3.088    0.606    15.735
+                                     bornabroad            0.388    0.058     2.615
+                                     naturalized           0.308    0.043     2.225
+                                     noncitizen            1.000    1.000     1.000
+                                     onechild              0.131    0.012     1.429
+                                     twochild              0.316    0.028     3.550
+                                     threechild            0.568    0.073     4.404
+                                     live5yrsless          0.349    0.026     4.676
+                                     live6to10yrs          1.055    0.097    11.510
+                                     live11to15yrs         0.190    0.014     2.574
+                                     live16to20yrs         0.616    0.043     8.827
+                                     live21ormoreyrs       0.088    0.004     2.023
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   86.2  Somers' D  0.723
+                             Percent Discordant   13.8  Gamma      0.723
+                             Percent Tied          0.0  Tau-a      0.295
+                             Pairs                2016  c          0.862
+
+                                                   The Jenner System             14:20 Thursday, December 24, 2026     7
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information                
+
+                                    Data Set                   IPUMS.MODELEDSETFINAL
+                                    Response Variable          private              
+                                    Number of Response Levels  2                    
+                                    Model                      binary logit         
+                                    Optimization Technique     Fisher's scoring     
+
+
+                                           Number of Observations Read    100
+                                           Number of Observations Used    100
+
+
+                                                   Response Profile      
+
+                                              Ordered               Total
+                                                Value  private  Frequency
+
+                                                    1        1         35
+                                                    2        0         65
+
+                                           Probability modeled is private=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          131.489     131.561
+                                            SC           134.094     227.953
+                                            -2 Log L     129.489      57.561
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     71.9281     36      0.0003
+                                    Score                42.8200     36      0.2017
+                                    Wald                 15.4769     36      0.9989
+
+
+                                        Analysis of Maximum Likelihood Estimates              
+
+                                                              Standard        Wald            
+                          Parameter             DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                          -----------------  -----  --------  --------  ----------  ----------
+                          Intercept              1   -5.5690    2.6855      4.3002      0.0381
+                          hispanic               1   -0.8784    1.4232      0.3809      0.5371
+                          adult                  1   -1.0663    1.0359      1.0596      0.3033
+                          noenglish              1    4.8868    2.1093      5.3674      0.0205
+                          speakverywell          1    0.7568    1.2903      0.3441      0.5575
+                          speakwell              1   -6.6085    2.8721      5.2943      0.0214
+                          speaknotwell           1    3.6199    1.8708      3.7440      0.0530
+                          hhead                  1    0.9801    2.1308      0.2116      0.6455
+                          spouse                 1   -6.7915    3.0932      4.8206      0.0281
+                          childlaw               1    2.5662    2.3026      1.2421      0.2651
+                          sibling                1  -12.4254    6.7213      3.4176      0.0645
+                          sibling_in_law         1    5.1265    2.8657      3.2002      0.0736
+                          other_relative         1   -9.8008    3.6844      7.0759      0.0078
+                          other_nonrelative      1   -0.0962    1.6514      0.0034      0.9536
+                          black                  1   -0.0679    1.8051      0.0014      0.9700
+                          indian_native          1    2.6339    1.9261      1.8700      0.1715
+                          chinese                1    2.3625    2.6829      0.7754      0.3785
+                          japanese               1   13.5548    4.8910      7.6805      0.0056
+                          otherasian             1    3.6887    1.9365      3.6283      0.0568
+                          otherrace              1    4.1844    2.1354      3.8397      0.0501
+                          tworace                1    9.2559    3.5651      6.7406      0.0094
+                          threeplusrace          1    8.1030    3.5971      5.0743      0.0243
+                          marriedspouse          1   -7.5425    3.0048      6.3008      0.0121
+                          marriednospouse        1    4.9518    2.1194      5.4585      0.0195
+                          seperated              1   -5.1991    2.4883      4.3658      0.0367
+                          widowed                1   -4.0175    2.4034      2.7942      0.0946
+                          male                   1   -0.9644    1.2276      0.6171      0.4321
+                          bornabroad             1   -0.7661    1.8589      0.1698      0.6803
+                          naturalized            1   -1.3801    1.3351      1.0686      0.3013
+                          noncitizen             0         0         .           .           .
+                          onechild               1    0.9112    1.5919      0.3276      0.5671
+                          twochild               1    1.2605    2.5118      0.2518      0.6158
+                          threechild             1   -6.8609    2.9781      5.3076      0.0212
+                          live5yrsless           1   13.4918    4.8877      7.6194      0.0058
+                          live6to10yrs           1    9.1215    4.0612      5.0446      0.0247
+                          live11to15yrs          1    8.2485    3.3067      6.2227      0.0126
+                          live16to20yrs          1   -0.3596    2.2927      0.0246      0.8754
+                          live21ormoreyrs        1    3.2319    2.3311      1.9221      0.1656
+
+
+                                                  Odds Ratio Estimates             
+
+                                                           Point      95% Wald
+                                     Effect             Estimate  Confidence Limits
+                                     -----------------  --------  -------  --------
+                                     hispanic              0.415    0.026     6.760
+                                     adult                 0.344    0.045     2.622
+                                     noenglish           132.528    2.122  >999.999
+                                     speakverywell         2.132    0.170    26.728
+                                     speakwell             0.001   <0.001     0.376
+                                     speaknotwell         37.332    0.954  >999.999
+                                     hhead                 2.665    0.041   173.531
+                                     spouse                0.001   <0.001     0.482
+                                     childlaw             13.016    0.143  >999.999
+                                     sibling              <0.001   <0.001     2.113
+                                     sibling_in_law      168.425    0.612  >999.999
+                                     other_relative       <0.001   <0.001     0.076
+                                     other_nonrelative     0.908    0.036    23.114
+                                     black                 0.934    0.027    32.133
+                                     indian_native        13.928    0.319   607.280
+                                     chinese              10.618    0.055  >999.999
+                                     japanese           >999.999   52.912  >999.999
+                                     otherasian           39.991    0.899  >999.999
+                                     otherrace            65.657    0.999  >999.999
+                                     tworace            >999.999    9.665  >999.999
+                                     threeplusrace      >999.999    2.865  >999.999
+                                     marriedspouse        <0.001   <0.001     0.191
+                                     marriednospouse     141.423    2.220  >999.999
+                                     seperated             0.006   <0.001     0.725
+                                     widowed               0.018   <0.001     2.000
+                                     male                  0.381    0.034     4.228
+                                     bornabroad            0.465    0.012    17.767
+                                     naturalized           0.252    0.018     3.444
+                                     noncitizen            1.000    1.000     1.000
+                                     onechild              2.487    0.110    56.327
+                                     twochild              3.527    0.026   484.730
+                                     threechild            0.001   <0.001     0.359
+                                     live5yrsless       >999.999   49.998  >999.999
+                                     live6to10yrs       >999.999    3.196  >999.999
+                                     live11to15yrs      >999.999    5.857  >999.999
+                                     live16to20yrs         0.698    0.008    62.426
+                                     live21ormoreyrs      25.326    0.263  >999.999
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   93.8  Somers' D  0.877
+                             Percent Discordant    6.2  Gamma      0.877
+                             Percent Tied          0.0  Tau-a      0.403
+                             Pairs                2275  c          0.938
+
