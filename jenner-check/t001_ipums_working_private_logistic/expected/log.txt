@@ -1,0 +1,303 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Mock extract standing in for IPUMS.usa_00002 (same variable names/codes as the INPUT statement). */
+4          libname IPUMS ".";
+NOTE: Libref IPUMS was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a8d450c5aa9849c290a1ef79eecc95e4
+5          data IPUMS.usa_00002;
+6            call streaminit(453);
+7            do i = 1 to 100;
+8              YEAR = 2012;
+9              GRADEATT = 6 + (rand('uniform') > 0.5);
+10             AGE = 18 + floor(rand('uniform') * 18);
+11             EMPSTAT = 1 + floor(rand('uniform') * 3);
+12             SCHLTYPE = 1 + floor(rand('uniform') * 3);
+13             HISPAN = floor(rand('uniform') * 3);
+14             SPEAKENG = 1 + floor(rand('uniform') * 6);
+15             RELATE = 1 + floor(rand('uniform') * 13);
+16             RACE = 1 + floor(rand('uniform') * 9);
+17             MARST = 1 + floor(rand('uniform') * 6);
+18             SEX = 1 + floor(rand('uniform') * 2);
+19             CITIZEN = 1 + floor(rand('uniform') * 3);
+20             NCHILD = floor(rand('uniform') * 6);
+21             YRSUSA2 = floor(rand('uniform') * 6);
+22             output;
+23           end;
+24           drop i;
+25         run;
+
+NOTE: The data set IPUMS.USA_00002 has 100 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         proc format;
+28         value WORKING_f
+29           0 = "Not Working"
+30           1 = "Working"
+31         ;
+32         value PRIVATE_f
+33           0 = "No Private Schooling"
+34           1 = "Private Schooling"
+35         ;
+36         run;
+NOTE: Format WORKING_F has been output.
+NOTE: Format PRIVATE_F has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         data ipums;
+39         	set IPUMS.usa_00002;
+40         	if GRADEATT in (6,7);
+41         	if age >=18 and age <=35;
+42         run;
+
+NOTE: There were 100 observations read from the data set IPUMS.USA_00002.
+NOTE: The data set WORK.IPUMS has 100 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+43
+44         ods pdf file = 'finaldraftProcConent.pdf';
+45
+46         proc freq data=ipums;
+47         	table empstat;
+48         RUN;/*dependent variable number 1*/
+NOTE: There were 100 observations read from the data set WORK.IPUMS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49
+50         proc freq data=ipums;
+51         	table schltype;
+52         run;/*second dependent variable */
+NOTE: There were 100 observations read from the data set WORK.IPUMS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         proc freq data=ipums;
+55         	table yrsusa2;
+56         run;/*test to see if we have missing values*/
+NOTE: There were 100 observations read from the data set WORK.IPUMS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58
+59         data IPUMS.modeledsetFinal;
+60         	set ipums;
+61
+62         	if empstat = 1 then working = 1;
+63         	else working = 0;/*dependent variable*/
+64
+65         	if schltype = 3 then private = 1;
+66         	else private = 0;/*dependent variable*/
+67
+68         	if hispan = 0 then hispanic = 0;
+69         	else hispanic = 1;
+70
+71         	if age >=18 and age <=24 then adult = 0;
+72         	else adult = 1;
+73
+74         	if speakeng = 1 then noenglish = 1;
+75         	else noenglish = 0;
+76
+77         	if speakeng = 4 then speakverywell = 1;
+78         	else speakverywell = 0;
+79
+80         	if speakeng = 5 then speakwell = 1;
+81         	else speakwell = 0;
+82
+83         	if speakeng = 6 then speaknotwell = 1;
+84         	else speaknotwell = 0;
+85
+86         	if relate = 1 then hhead = 1;
+87         	else hhead = 0;
+88
+89         	if relate = 2 then spouse = 1;
+90         	else spouse = 0;
+91
+92         	if relate = 4 then childlaw = 1;
+93         	else childlaw = 0;
+94
+95         	if relate = 5 then parent = 1;
+96         	else parent = 0;
+97
+98         	if relate = 7 then sibling = 1;
+99         	else sibling = 0;
+100
+101        	if relate = 8 then sibling_in_law = 1;
+102        	else sibling_in_law = 0;
+103
+104        	if relate = 9 then grandchild = 1;
+105        	else grandchild = 0;
+106
+107        	if relate = 10 then other_relative = 1;
+108        	else other_relative = 0;
+109
+110        	if relate = 11 then partner_friend_visitor = 1;
+111        	else partner_friend_visitor = 0;
+112
+113        	if relate = 12 then other_nonrelative = 1;
+114        	else other_nonrelative = 0;
+115
+116        	if relate = 13 then inmates = 1;
+117        	else inmates = 0;
+118
+119        	if race = 2 then black = 1;
+120        	else black = 0;
+121
+122        	if race = 3 then indian_native = 1;
+123        	else indian_native = 0;
+124
+125        	if race = 4 then chinese = 1;
+126        	else chinese = 0;
+127
+128        	if race = 5 then japanese = 1;
+129        	else japanese = 0;
+130
+131        	if race = 6 then otherasian = 1;
+132        	else otherasian = 0;
+133
+134        	if race = 7 then otherrace = 1;
+135        	else otherrace = 0;
+136
+137        	if race = 8 then tworace = 1;
+138        	else tworace = 0;
+139
+140        	if race = 9 then threeplusrace = 1;
+141        	else threeplusrace = 0;
+142
+143        	if marst = 1 then marriedspouse = 1;
+144        	else marriedspouse = 0;
+145
+146        	if marst = 2 then marriednospouse = 1;
+147        	else marriednospouse = 0;
+148
+149        	if marst in (3,4) then seperated = 1;
+150        	else seperated = 0;
+151
+152        	if marst = 5 then widowed = 1;
+153        	else widowed = 0;
+154
+155        	if sex = 1 then male = 1;
+156        	else male = 0;
+157
+158        	if citizen = 1 then bornabroad = 1;
+159        	else bornabroad = 0;
+160
+161        	if citizen = 2 then naturalized = 1;
+162        	else naturalized = 0;
+163
+164        	if citizen = 3 then noncitizen = 1;
+165        	else noncitizen = 0;
+166
+167        	if nchild = 1  then onechild=1;
+168        	else onechild = 0;
+169
+170        	if nchild = 2 then twochild = 1;
+171        	else twochild = 0;
+172
+173        	if nchild = 3 then threechild = 1;
+174        	else threechild = 0;
+175
+176        	if nchild >=4 then fourpluschild = 1;
+177        	else fourpluschild = 0;
+178
+179        	if yrsusa2 = 1 then live5yrsless = 1;
+180        	else live5yrsless = 0;
+181
+182        	if yrsusa2 = 2 then live6to10yrs = 1;
+183        	else live6to10yrs = 0;
+184
+185        	if yrsusa2 = 3 then live11to15yrs = 1;
+186        	else live11to15yrs = 0;
+187
+188        	if yrsusa2 = 4 then live16to20yrs = 1;
+189        	else live16to20yrs = 0;
+190
+191        	if yrsusa2 = 5 then live21ormoreyrs = 1;
+192        	else live21ormoreyrs = 0;
+193        run;
+
+NOTE: There were 100 observations read from the data set WORK.IPUMS.
+NOTE: The data set IPUMS.MODELEDSETFINAL has 100 observations and 58 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+194        proc freq data=IPUMS.modeledsetFinal;
+195        	format WORKING WORKING_F.;
+196        	table WORKING;
+197        run;
+NOTE: There were 100 observations read from the data set IPUMS.MODELEDSETFINAL.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+198
+199        proc freq data=IPUMS.modeledsetFinal;
+200        	format PRIVATE PRIVATE_F.;
+201        	table PRIVATE;
+202        run;
+NOTE: There were 100 observations read from the data set IPUMS.MODELEDSETFINAL.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+203
+204        proc logistic data=IPUMS.modeledsetFinal descending;
+205        	model working = hispanic adult noenglish speakverywell speakwell speaknotwell
+206        	hhead spouse childlaw sibling sibling_in_law other_relative other_nonrelative
+207        	black indian_native chinese japanese otherasian otherrace tworace threeplusrace
+208        	marriedspouse marriednospouse seperated widowed male bornabroad naturalized noncitizen
+209        	onechild twochild threechild live5yrsless live6to10yrs live11to15yrs live16to20yrs live21ormoreyrs;
+210        	output out = results2 pred=predprob;
+211        run;
+NOTE: PROC LOGISTIC is modeling the probability that working=1.
+WARNING: There is possibly a quasi-complete separation of data points. The maximum likelihood estimate may not exist.
+WARNING: The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable.
+NOTE: The data set WORK.RESULTS2 has 100 observations and 60 variables.
+NOTE: There were 100 observations read from the data set IPUMS.MODELEDSETFINAL.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+212
+213        proc logistic data=IPUMS.modeledsetFinal descending;
+214        	model private = hispanic adult noenglish speakverywell speakwell speaknotwell
+215        	hhead spouse childlaw sibling sibling_in_law other_relative other_nonrelative black
+216        	indian_native chinese japanese otherasian otherrace tworace threeplusrace marriedspouse
+217        	marriednospouse seperated widowed male bornabroad naturalized noncitizen onechild twochild
+218        	threechild live5yrsless live6to10yrs live11to15yrs live16to20yrs live21ormoreyrs;
+219        	output out=results pred=predprob;
+220        run;
+NOTE: PROC LOGISTIC is modeling the probability that private=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: The data set WORK.RESULTS has 100 observations and 60 variables.
+NOTE: There were 100 observations read from the data set IPUMS.MODELEDSETFINAL.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

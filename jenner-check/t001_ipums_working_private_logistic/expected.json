@@ -1,0 +1,22 @@
+{
+  "_captured_at": "2026-12-24T14:20:16.528407Z",
+  "_captured_run_id": "r_a8d450c5aa9849c290a1ef79eecc95e4",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: PROC LOGISTIC is modeling the probability that working=1.",
+    "NOTE: PROC LOGISTIC is modeling the probability that private=1.",
+    "NOTE: The data set WORK.RESULTS2 has 100 observations and 60 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "There is possibly a quasi-complete separation of data points. The maximum likelihood estimate may not exist.",
+      "The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable."
+    ]
+  }
+}
